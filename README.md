@@ -4,8 +4,6 @@ Free, dependency-light SEO analysis plugins and checklists, maintained by the
 team behind **[iCalf SEOTools](https://seotoolsdownload.net)** — an AI SEO & GEO
 workbench for Windows.
 
-> 中文站：[iCalf SEOTools 智能工作台](https://seocraftstudio.com)
-
 These plugins are the exact analysis modules shipped inside our desktop app.
 They are plain Python 3, use only the standard library, make **no network calls**,
 and read **no API keys** — the host application passes the URL and the fetched
@@ -87,7 +85,7 @@ is the free, public subset. No signup, no email gate, no telemetry.
 - **Core features**: full-site & single-page audits, GEO lab, GSC + Bing
   integration, keyword & rank tracking, multi-provider AI (including local GGUF
   models that never send your data out), HTML report export
-- **Website**: https://seotoolsdownload.net · https://seocraftstudio.com
+- **Website**: https://seotoolsdownload.net
 - **Free tools**: https://seotoolsdownload.net/tools/
 - **Download**: https://seotoolsdownload.net/download/
 
