@@ -9,8 +9,8 @@
 # ============================================================================= 
 
 """
-内部链接分析器插件
-分析网站内部链接结构和质量，提供链接优化建议
+Internal Link Analyzer插件
+Analyze internal link structure and quality with link optimization suggestions
 """
 
 import json
@@ -21,12 +21,12 @@ from urllib.parse import urljoin, urlparse, urlunparse
 from collections import defaultdict, Counter
 
 class InternalLinkAnalyzer:
-    """内部链接分析器主类"""
+    """Internal Link Analyzer主类"""
     
     def __init__(self):
-        self.name = "内部链接分析器"
+        self.name = "Internal Link Analyzer"
         self.version = "1.0.0"
-        self.description = "分析网站内部链接结构和质量，提供链接优化建议"
+        self.description = "Analyze internal link structure and quality with link optimization suggestions"
         self.author = "SeoTools Team"
         
     def analyze_internal_links(self, html_content: str, base_url: str, url: str = "") -> Dict[str, Any]:
@@ -75,7 +75,7 @@ class InternalLinkAnalyzer:
             
         except Exception as e:
             return {
-                "error": f"内部链接分析失败: {str(e)}",
+                "error": f"Internal link analysis failed: {str(e)}",
                 "url": url
             }
     
@@ -275,23 +275,23 @@ class InternalLinkAnalyzer:
         # 检查空锚点文本
         empty_anchors = [link for link in internal_links if not link["anchor_text"]]
         if empty_anchors:
-            issues.append(f"发现{len(empty_anchors)}个空锚点文本的链接")
+            issues.append(f"Found {len(empty_anchors)} links with empty anchor text")
         
         # 检查重复链接
         url_counts = Counter(link["url"] for link in internal_links)
         duplicate_urls = [url for url, count in url_counts.items() if count > 1]
         if duplicate_urls:
-            issues.append(f"发现{len(duplicate_urls)}个重复的内部链接")
+            issues.append(f"Found {len(duplicate_urls)} duplicate internal links")
         
         # 检查链接文本长度
         short_texts = [link for link in internal_links if link["anchor_text"] and len(link["anchor_text"]) < 3]
         if short_texts:
-            issues.append(f"发现{len(short_texts)}个锚点文本过短的链接")
+            issues.append(f"Found {len(short_texts)} links with overly short anchor text")
         
         # 检查最佳实践
         descriptive_texts = [link for link in internal_links if link["anchor_text"] and len(link["anchor_text"]) >= 5]
         if descriptive_texts:
-            best_practices.append(f"有{len(descriptive_texts)}个描述性锚点文本")
+            best_practices.append(f"{len(descriptive_texts)} descriptive anchor texts")
         
         # 计算质量评分
         total_links = len(internal_links)
@@ -383,25 +383,25 @@ class InternalLinkAnalyzer:
             return "#F44336"  # 红色
     
     def _generate_recommendations(self, internal_links: Dict[str, Any], link_quality: Dict[str, Any], link_score: Dict[str, Any]) -> List[str]:
-        """生成优化建议"""
+        """Generate recommendations"""
         recommendations = []
         
         # 基于链接数量的建议
         link_count = internal_links.get("link_count", 0)
         if link_count < 5:
-            recommendations.append("内部链接数量较少，建议增加相关页面的内部链接")
+            recommendations.append("Few internal links — add links to related pages")
         elif link_count > 50:
-            recommendations.append("内部链接数量较多，注意避免过度链接")
+            recommendations.append("Many internal links — avoid over-linking")
         
         # 基于唯一页面的建议
         unique_pages = internal_links.get("unique_pages", 0)
         if unique_pages < 3:
-            recommendations.append("链接到的页面较少，建议增加更多相关页面的链接")
+            recommendations.append("Few distinct linked pages — add more relevant internal links")
         
         # 基于链接深度的建议
         link_depth = internal_links.get("link_depth", 0)
         if link_depth < 2:
-            recommendations.append("链接深度较浅，建议增加更深层级的页面链接")
+            recommendations.append("Shallow link depth — add links to deeper pages")
         
         # 基于质量问题的建议
         issues = link_quality.get("issues", [])
@@ -410,15 +410,15 @@ class InternalLinkAnalyzer:
         
         # 基于最佳实践的建议
         if link_count > 0:
-            recommendations.append("确保所有链接都有描述性的锚点文本")
-            recommendations.append("避免使用'点击这里'、'更多'等无意义的锚点文本")
-            recommendations.append("合理使用nofollow属性标记付费或用户生成内容链接")
+            recommendations.append("Ensure every link has descriptive anchor text")
+            recommendations.append("Avoid meaningless anchors such as 'click here' or 'more'")
+            recommendations.append("Use rel=nofollow for paid or user-generated links")
         
         # 基于评分的建议
         if link_score["total_score"] < 60:
-            recommendations.append("内部链接结构需要大幅优化，建议重新规划网站架构")
+            recommendations.append("Internal linking needs a major overhaul — rethink the site architecture")
         elif link_score["total_score"] < 80:
-            recommendations.append("内部链接结构有待改善，建议按照上述建议进行调整")
+            recommendations.append("Internal linking needs improvement — apply the suggestions above")
         
         return recommendations[:15]  # 限制建议数量
     
@@ -428,32 +428,32 @@ class InternalLinkAnalyzer:
         unique_pages = internal_links.get("unique_pages", 0)
         link_depth = internal_links.get("link_depth", 0)
         
-        summary = f"页面包含{link_count}个内部链接，"
-        summary += f"链接到{unique_pages}个不同页面，"
-        summary += f"最大链接深度为{link_depth}级。"
-        summary += f"内部链接结构评分为{link_score['total_score']}分，等级为{link_score['grade']}。"
+        summary = f"Page contains {link_count} internal links, "
+        summary += f"Links to {unique_pages} distinct pages, "
+        summary += f"maximum link depth is {link_depth}."
+        summary += f"Internal link structure score: {link_score['total_score']}/100, grade {link_score['grade']}."
         
         if link_score["total_score"] >= 80:
-            summary += "内部链接结构良好，有助于提升用户体验和SEO效果。"
+            summary += "Internal linking is good, aiding UX and SEO."
         elif link_score["total_score"] >= 60:
-            summary += "内部链接结构有待改善，建议按照优化建议进行调整。"
+            summary += "Internal linking needs improvement — apply the suggestions above."
         else:
-            summary += "内部链接结构较差，需要重点优化以提升网站整体质量。"
+            summary += "Internal linking is poor — prioritize fixes to improve overall site quality."
         
         return summary
 
 # 插件入口点
 def create_plugin():
-    """创建插件实例"""
+    """Create plugin instance"""
     return InternalLinkAnalyzer()
 
 if __name__ == "__main__":
     # 测试代码
     plugin = create_plugin()
-    print(f"插件名称: {plugin.name}")
-    print(f"版本: {plugin.version}")
-    print(f"描述: {plugin.description}")
-    print(f"作者: {plugin.author}")
+    print(f"Plugin: {plugin.name}")
+    print(f"Version: {plugin.version}")
+    print(f"Description: {plugin.description}")
+    print(f"Author: {plugin.author}")
     
     # 测试分析功能
     test_html = """
@@ -461,7 +461,7 @@ if __name__ == "__main__":
     <head><title>测试页面</title></head>
     <body>
         <h1>测试页面</h1>
-        <p>这是一个用于测试内部链接分析器的页面。</p>
+        <p>这是一个用于测试Internal Link Analyzer的页面。</p>
         
         <nav>
             <a href="/home">首页</a>
@@ -479,7 +479,7 @@ if __name__ == "__main__":
                 <li><a href="/products/marketing">网络营销</a></li>
             </ul>
             
-            <p>了解更多信息，请<a href="/about">点击这里</a>。</p>
+            <p>了解more信息，请<a href="/about">click here</a>。</p>
             
             <img src="/images/logo.png" alt="公司标志" />
         </main>
@@ -505,10 +505,10 @@ if __name__ == "__main__":
         test_url = "https://www.w3schools.com"
         test_base_url = "https://www.w3schools.com"
     
-    print(f"分析URL: {test_url}")
+    print(f"Analyzing URL: {test_url}")
     _host_html = sys.argv[2] if len(sys.argv) > 2 else ""
     if _host_html:
         test_html = _host_html
     result = plugin.analyze_internal_links(test_html, test_base_url, test_url)
-    print("\n测试结果:")
+    print("\nTest results:")
     print(json.dumps(result, ensure_ascii=False, indent=2))

@@ -9,7 +9,7 @@
 # ============================================================================= 
 
 """
-页面性能分析器插件
+Page Performance Analyzer插件
 分析网页性能指标，包括加载时间、资源大小、优化建议等
 """
 
@@ -21,12 +21,12 @@ from urllib.parse import urljoin, urlparse
 import math
 
 class PagePerformanceAnalyzer:
-    """页面性能分析器主类"""
+    """Page Performance Analyzer主类"""
     
     def __init__(self):
-        self.name = "页面性能分析器"
+        self.name = "Page Performance Analyzer"
         self.version = "1.0.0"
-        self.description = "分析网页性能指标，提供详细的性能分析和优化建议"
+        self.description = "Analyze page performance metrics with detailed analysis and optimization suggestions"
         self.author = "SeoTools Team"
         
     def analyze_page_performance(self, url: str, timeout: int = 30) -> Dict[str, Any]:
@@ -63,7 +63,7 @@ class PagePerformanceAnalyzer:
             
         except Exception as e:
             return {
-                "error": f"页面性能分析失败: {str(e)}",
+                "error": f"Page performance analysis failed: {str(e)}",
                 "url": url
             }
     
@@ -268,41 +268,41 @@ class PagePerformanceAnalyzer:
             return "#F44336"  # 红色
     
     def _generate_recommendations(self, performance_data: Dict[str, Any], performance_score: Dict[str, Any]) -> List[str]:
-        """生成优化建议"""
+        """Generate recommendations"""
         recommendations = []
         metrics = performance_data["metrics"]
         
         # 基于加载时间的建议
         if metrics["load_time"] > 3.0:
-            recommendations.append("页面加载时间过长，建议优化图片大小和减少HTTP请求")
+            recommendations.append("Slow page load — optimize image sizes and reduce HTTP requests")
         
         # 基于页面大小的建议
         if metrics["page_size"] > 2000:
-            recommendations.append("页面文件过大，建议启用Gzip压缩和优化图片")
+            recommendations.append("Page payload too large — enable Gzip and optimize images")
         
         # 基于资源数量的建议
         if metrics["resource_count"] > 30:
-            recommendations.append("资源文件过多，建议合并CSS/JS文件和减少图片数量")
+            recommendations.append("Too many resources — bundle CSS/JS and reduce image count")
         
         # 基于图片数量的建议
         if metrics["image_count"] > 10:
-            recommendations.append("图片数量较多，建议使用WebP格式和懒加载技术")
+            recommendations.append("Many images — use WebP and lazy loading")
         
         # 基于外部域名的建议
         if metrics["external_domain_count"] > 5:
-            recommendations.append("外部资源过多，建议减少第三方服务依赖")
+            recommendations.append("Many external resources — reduce third-party dependencies")
         
         # 基于压缩的建议
         if not metrics["compression_enabled"]:
-            recommendations.append("建议启用Gzip压缩以减少传输大小")
+            recommendations.append("Enable Gzip compression to reduce transfer size")
         
         # 基于缓存的建议
         if not metrics["caching_enabled"]:
-            recommendations.append("建议启用浏览器缓存以提高重复访问速度")
+            recommendations.append("Enable browser caching for repeat visits")
         
         # 基于HTTPS的建议
         if not metrics["https_enabled"]:
-            recommendations.append("建议使用HTTPS协议以提高安全性和性能")
+            recommendations.append("Use HTTPS for security and performance")
         
         return recommendations[:10]  # 限制建议数量
     
@@ -310,23 +310,23 @@ class PagePerformanceAnalyzer:
         """生成分析摘要"""
         metrics = performance_data["metrics"]
         
-        summary = f"页面性能评分为{performance_score['total_score']}分，等级为{performance_score['grade']}。"
-        summary += f"页面加载时间为{metrics['load_time']}秒，"
-        summary += f"总大小为{metrics['page_size']}KB，"
-        summary += f"包含{metrics['resource_count']}个资源文件。"
+        summary = f"Page performance score: {performance_score['total_score']}/100, grade: {performance_score['grade']}."
+        summary += f"Page load time is {metrics['load_time']}s, "
+        summary += f"total size {metrics['page_size']}KB, "
+        summary += f"{metrics['resource_count']} resource files."
         
         if performance_score["total_score"] >= 80:
-            summary += "页面性能表现良好，继续保持。"
+            summary += "Page performance is good — keep it up."
         elif performance_score["total_score"] >= 60:
-            summary += "页面性能有待改善，建议按照优化建议进行调整。"
+            summary += "Page performance needs improvement — apply the suggestions above."
         else:
-            summary += "页面性能较差，需要重点优化。"
+            summary += "Page performance is poor — prioritize optimization."
         
         return summary
 
 # 插件入口点
 def create_plugin():
-    """创建插件实例"""
+    """Create plugin instance"""
     return PagePerformanceAnalyzer()
 
 
@@ -367,26 +367,26 @@ if __name__ == "__main__":
     }
     
     # 执行页面性能分析
-    print("开始执行页面性能分析...")
+    print("Running page performance analysis...")
     result = plugin.analyze_page_performance(test_url)
     
     # 输出结果
-    print("\n=== 页面性能分析结果 ===")
+    print("\n=== Page Performance Analysis Results ===")
     _ps = result.get('performance_score', {})
-    print(f"总体评分: {_ps.get('total_score', 0):.1f}/100")
-    print(f"等级: {_ps.get('grade', 'N/A')}")
-    print(f"概述: {result.get('analysis_summary', '')}")
+    print(f"Overall score: {_ps.get('total_score', 0):.1f}/100")
+    print(f"Grade: {_ps.get('grade', 'N/A')}")
+    print(f"Summary: {result.get('analysis_summary', '')}")
     
-    print("\n=== 性能指标 ===")
+    print("\n=== Performance Metrics ===")
     for metric_name, metric_value in result.get('performance_data', {}).get('metrics', {}).items():
         print(f"{metric_name}: {metric_value}")
     
-    print("\n=== 详细分析 ===")
+    print("\n=== Detailed Analysis ===")
     for analysis_type, analysis_score in _ps.get('individual_scores', {}).items():
         print(f"  {analysis_type}: {analysis_score}")
     
-    print("\n=== 优化建议 ===")
+    print("\n=== Recommendations ===")
     for i, recommendation in enumerate(result['recommendations'], 1):
         print(f"{i}. {recommendation}")
     
-    print("\n页面性能分析完成！")
+    print("\nPage performance analysis complete.")

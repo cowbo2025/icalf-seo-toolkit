@@ -9,7 +9,7 @@
 # ============================================================================= 
 
 """
-关键词密度分析器插件
+Keyword Density Analyzer插件
 分析网页中关键词的密度和分布情况，提供详细的统计数据和可视化建议
 """
 
@@ -20,12 +20,12 @@ from collections import Counter
 import math
 
 class KeywordDensityAnalyzer:
-    """关键词密度分析器主类"""
+    """Keyword Density Analyzer主类"""
     
     def __init__(self):
-        self.name = "关键词密度分析器"
+        self.name = "Keyword Density Analyzer"
         self.version = "1.0.0"
-        self.description = "分析网页中关键词的密度和分布情况，提供SEO优化建议"
+        self.description = "Analyze keyword density and distribution across a page, with SEO recommendations"
         self.author = "SeoTools Team"
         
     def analyze_keyword_density(self, html_content: str, keywords: List[str], url: str = "") -> Dict[str, Any]:
@@ -75,7 +75,7 @@ class KeywordDensityAnalyzer:
             
         except Exception as e:
             return {
-                "error": f"关键词密度分析失败: {str(e)}",
+                "error": f"Keyword density analysis failed: {str(e)}",
                 "url": url
             }
     
@@ -192,18 +192,18 @@ class KeywordDensityAnalyzer:
         
         if density < 0.5:
             if occurrences == 0:
-                recommendations.append("关键词未出现，建议在页面中添加该关键词")
+                recommendations.append("Keyword not found — add it to the page")
             else:
-                recommendations.append("关键词密度过低，建议适当增加关键词出现频率")
+                recommendations.append("Keyword density too low — increase occurrences moderately")
         elif density > 3.0:
-            recommendations.append("关键词密度过高，可能被搜索引擎视为关键词堆砌")
-            recommendations.append("建议减少关键词重复，提高内容自然性")
+            recommendations.append("Keyword density too high — may be treated as stuffing")
+            recommendations.append("Reduce keyword repetition for more natural copy")
         
         if occurrences > 0:
             if occurrences < 3:
-                recommendations.append("关键词出现次数较少，建议在标题、描述、正文中适当增加")
+                recommendations.append("Few keyword occurrences — add it to title, description and body")
             elif occurrences > 10:
-                recommendations.append("关键词出现次数较多，注意保持内容自然流畅")
+                recommendations.append("Many keyword occurrences — keep the copy natural")
         
         return recommendations
     
@@ -238,9 +238,9 @@ class KeywordDensityAnalyzer:
         
         # 基于整体密度的建议
         if overall_density["overall_density"] < 1.0:
-            recommendations.append("整体关键词密度偏低，建议适当增加目标关键词的使用")
+            recommendations.append("Overall keyword density is low — use target keywords more")
         elif overall_density["overall_density"] > 3.0:
-            recommendations.append("整体关键词密度偏高，注意避免关键词堆砌")
+            recommendations.append("Overall keyword density is high — avoid stuffing")
         
         # 基于单个关键词的建议
         for keyword, analysis in keyword_analysis.items():
@@ -257,22 +257,22 @@ class KeywordDensityAnalyzer:
         optimal_keywords = sum(1 for analysis in keyword_analysis.values() 
                              if analysis["density_status"] == "适中")
         
-        summary = f"分析了{total_keywords}个关键词，"
-        summary += f"整体密度为{overall_density['density_percentage']}，"
-        summary += f"其中{optimal_keywords}个关键词密度适中。"
+        summary = f"Analyzed {total_keywords} keywords, "
+        summary += f"Overall density is {overall_density['density_percentage']}, "
+        summary += f"{optimal_keywords} keywords have appropriate density."
         
         if overall_density["overall_density"] < 1.0:
-            summary += "建议适当增加关键词使用频率。"
+            summary += "Consider increasing keyword usage."
         elif overall_density["overall_density"] > 3.0:
-            summary += "注意避免关键词堆砌，保持内容自然。"
+            summary += "Avoid keyword stuffing and keep copy natural."
         else:
-            summary += "关键词密度配置合理。"
+            summary += "Keyword density is well configured."
         
         return summary
 
 # 插件入口点
 def create_plugin():
-    """创建插件实例"""
+    """Create plugin instance"""
     return KeywordDensityAnalyzer()
 
 if __name__ == "__main__":
@@ -281,10 +281,10 @@ if __name__ == "__main__":
     
     # 测试代码
     plugin = create_plugin()
-    print(f"插件名称: {plugin.name}")
-    print(f"版本: {plugin.version}")
-    print(f"描述: {plugin.description}")
-    print(f"作者: {plugin.author}")
+    print(f"Plugin: {plugin.name}")
+    print(f"Version: {plugin.version}")
+    print(f"Description: {plugin.description}")
+    print(f"Author: {plugin.author}")
     
     # 获取命令行参数或使用默认值
     if len(sys.argv) > 1:
@@ -308,7 +308,7 @@ if __name__ == "__main__":
     """
     
     test_keywords = ["SEO优化", "关键词密度", "搜索引擎"]
-    print(f"分析URL: {test_url}")
+    print(f"Analyzing URL: {test_url}")
     _host_html = sys.argv[2] if len(sys.argv) > 2 else ""
     if _host_html:
         test_html = _host_html
@@ -316,5 +316,5 @@ if __name__ == "__main__":
     if _host_keywords:
         test_keywords = [k.strip() for k in _host_keywords.split(",") if k.strip()]
     result = plugin.analyze_keyword_density(test_html, test_keywords, test_url)
-    print("\n测试结果:")
+    print("\nTest results:")
     print(json.dumps(result, ensure_ascii=False, indent=2))

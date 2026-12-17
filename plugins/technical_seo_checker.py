@@ -9,8 +9,8 @@
 # ============================================================================= 
 
 """
-技术SEO检查器
-检查网页的技术SEO要素，包括页面速度、安全性、可访问性等
+Technical SEO Checker
+Check technical SEO elements of a page，包括页面速度、安全性、可访问性等
 """
 
 import re
@@ -20,12 +20,12 @@ from urllib.parse import urlparse
 
 
 class TechnicalSEOChecker:
-    """技术SEO检查器"""
+    """Technical SEO Checker"""
     
     def __init__(self):
-        self.name = "技术SEO检查器"
+        self.name = "Technical SEO Checker"
         self.version = "1.0.0"
-        self.description = "检查网页的技术SEO要素"
+        self.description = "Check technical SEO elements of a page"
         self.author = "SeoTools Team"
     
     def check_technical_seo(self, html_content: str, url: str = "", check_images: bool = True, check_forms: bool = True) -> Dict[str, Any]:
@@ -83,9 +83,9 @@ class TechnicalSEOChecker:
         # 检查HTTPS
         if 'https://' in html_content or 'https:' in html_content:
             score += 30
-            details.append("[OK] 使用HTTPS协议")
+            details.append("[OK] HTTPS is used")
         else:
-            details.append("[WARNING] 建议使用HTTPS协议")
+            details.append("[WARNING] HTTPS is recommended")
         
         # 检查安全头
         security_headers = [
@@ -103,24 +103,24 @@ class TechnicalSEOChecker:
         
         if header_count >= 3:
             score += 40
-            details.append(f"[OK] 安全头配置良好（{header_count}个）")
+            details.append(f"[OK] Security headers configured ({header_count})")
         elif header_count > 0:
             score += 20
-            details.append(f"[OK] 部分安全头已配置（{header_count}个）")
+            details.append(f"[OK] Some security headers configured ({header_count})")
         else:
-            details.append("[WARNING] 建议配置安全头")
+            details.append("[WARNING] Configure security headers")
         
         # 检查外部链接安全性
         external_links = re.findall(r'href=["\'](https?://[^"\']+)["\']', html_content)
         if external_links:
             score += 30
-            details.append(f"[OK] 外部链接使用完整URL（{len(external_links)}个）")
+            details.append(f"[OK] External links use absolute URLs ({len(external_links)})")
         
         return {
             "score": score,
-            "status": "良好" if score >= 80 else "一般" if score >= 60 else "较差",
+            "status": "Good" if score >= 80 else "Fair" if score >= 60 else "Poor",
             "details": details,
-            "importance": "高"
+            "importance": "High"
         }
     
     def _check_performance(self, html_content: str) -> Dict[str, Any]:
@@ -145,12 +145,12 @@ class TechnicalSEOChecker:
         
         if technique_count >= 3:
             score += 40
-            details.append(f"[OK] 性能优化技术丰富（{technique_count}项）")
+            details.append(f"[OK] Many performance techniques ({technique_count})")
         elif technique_count > 0:
             score += 25
-            details.append(f"[OK] 使用部分性能优化技术（{technique_count}项）")
+            details.append(f"[OK] Some performance techniques ({technique_count})")
         else:
-            details.append("[WARNING] 建议使用性能优化技术")
+            details.append("[WARNING] Add performance optimizations")
         
         # 检查资源数量
         css_files = len(re.findall(r'<link[^>]*rel=["\']stylesheet["\'][^>]*>', html_content, re.IGNORECASE))
@@ -159,27 +159,27 @@ class TechnicalSEOChecker:
         
         if css_files <= 3:
             score += 20
-            details.append("[OK] CSS文件数量合理")
+            details.append("[OK] Reasonable number of CSS files")
         else:
-            details.append(f"[WARNING] CSS文件较多（{css_files}个）")
+            details.append(f"[WARNING] Many CSS files ({css_files})")
         
         if js_files <= 3:
             score += 20
-            details.append("[OK] JS文件数量合理")
+            details.append("[OK] Reasonable number of JS files")
         else:
-            details.append(f"[WARNING] JS文件较多（{js_files}个）")
+            details.append(f"[WARNING] Many JS files ({js_files})")
         
         if img_files <= 10:
             score += 20
-            details.append("[OK] 图片数量合理")
+            details.append("[OK] Reasonable number of images")
         else:
-            details.append(f"[WARNING] 图片数量较多（{img_files}张）")
+            details.append(f"[WARNING] Many images ({img_files})")
         
         return {
             "score": score,
-            "status": "良好" if score >= 80 else "一般" if score >= 60 else "较差",
+            "status": "Good" if score >= 80 else "Fair" if score >= 60 else "Poor",
             "details": details,
-            "importance": "高"
+            "importance": "High"
         }
     
     def _check_accessibility(self, html_content: str) -> Dict[str, Any]:
@@ -193,12 +193,12 @@ class TechnicalSEOChecker:
         
         if semantic_count >= 3:
             score += 30
-            details.append(f"[OK] 语义化标签使用良好（{semantic_count}个）")
+            details.append(f"[OK] Good use of semantic elements ({semantic_count})")
         elif semantic_count > 0:
             score += 15
-            details.append(f"[OK] 使用部分语义化标签（{semantic_count}个）")
+            details.append(f"[OK] Some semantic elements ({semantic_count})")
         else:
-            details.append("[WARNING] 建议使用语义化标签")
+            details.append("[WARNING] Add semantic elements")
         
         # 检查图片ALT属性
         img_tags = re.findall(r'<img[^>]*>', html_content, re.IGNORECASE)
@@ -208,12 +208,12 @@ class TechnicalSEOChecker:
             alt_ratio = img_with_alt / len(img_tags)
             if alt_ratio >= 0.9:
                 score += 30
-                details.append(f"[OK] 图片ALT属性完整（{img_with_alt}/{len(img_tags)}）")
+                details.append(f"[OK] All images have ALT attributes ({img_with_alt}/{len(img_tags)})")
             elif alt_ratio >= 0.7:
                 score += 20
-                details.append(f"[OK] 大部分图片有ALT属性（{img_with_alt}/{len(img_tags)}）")
+                details.append(f"[OK] Most images have ALT attributes ({img_with_alt}/{len(img_tags)})")
             else:
-                details.append(f"[WARNING] 图片ALT属性不完整（{img_with_alt}/{len(img_tags)}）")
+                details.append(f"[WARNING] Incomplete image ALT coverage ({img_with_alt}/{len(img_tags)})")
         
         # 检查表单标签
         form_inputs = re.findall(r'<input[^>]*>', html_content, re.IGNORECASE)
@@ -223,23 +223,23 @@ class TechnicalSEOChecker:
             label_ratio = inputs_with_label / len(form_inputs)
             if label_ratio >= 0.8:
                 score += 20
-                details.append("[OK] 表单输入标签完整")
+                details.append("[OK] Form inputs are labelled")
             elif label_ratio > 0:
                 score += 10
-                details.append("[OK] 部分表单有标签")
+                details.append("[OK] Some form inputs are labelled")
             else:
-                details.append("[WARNING] 表单缺少标签")
+                details.append("[WARNING] Form inputs lack labels")
         
         # 检查颜色对比度（简单检查）
         if 'color:' in html_content and 'background-color:' in html_content:
             score += 20
-            details.append("[OK] 设置了颜色和背景色")
+            details.append("[OK] Colour and background are set")
         
         return {
             "score": score,
-            "status": "良好" if score >= 80 else "一般" if score >= 60 else "较差",
+            "status": "Good" if score >= 80 else "Fair" if score >= 60 else "Poor",
             "details": details,
-            "importance": "中"
+            "importance": "Medium"
         }
     
     def _check_crawlability(self, html_content: str) -> Dict[str, Any]:
@@ -254,16 +254,16 @@ class TechnicalSEOChecker:
             content = robots_meta.group(1).lower()
             if 'noindex' in content:
                 score -= 20
-                details.append("[WARNING] 页面被禁止索引")
+                details.append("[WARNING] Page is blocked from indexing")
             elif 'nofollow' in content:
                 score -= 10
-                details.append("[WARNING] 页面链接被禁止跟踪")
+                details.append("[WARNING] Links are blocked from being followed")
             else:
                 score += 30
-                details.append("[OK] robots meta标签配置正确")
+                details.append("[OK] robots meta is configured correctly")
         else:
             score += 20
-            details.append("[OK] 默认允许搜索引擎爬取")
+            details.append("[OK] Crawling is allowed by default")
         
         # 检查内部链接
         internal_links = re.findall(r'href=["\']([^"\']*)["\']', html_content)
@@ -271,12 +271,12 @@ class TechnicalSEOChecker:
         
         if internal_count >= 5:
             score += 25
-            details.append(f"[OK] 内部链接丰富（{internal_count}个）")
+            details.append(f"[OK] Rich internal linking ({internal_count})")
         elif internal_count > 0:
             score += 15
-            details.append(f"[OK] 有内部链接（{internal_count}个）")
+            details.append(f"[OK] Internal links present ({internal_count})")
         else:
-            details.append("[WARNING] 缺少内部链接")
+            details.append("[WARNING] No internal links")
         
         # 检查面包屑导航
         breadcrumb_patterns = ['breadcrumb', 'bread-crumb', 'bread_crumb']
@@ -284,9 +284,9 @@ class TechnicalSEOChecker:
         
         if has_breadcrumb:
             score += 25
-            details.append("[OK] 包含面包屑导航")
+            details.append("[OK] Breadcrumb navigation present")
         else:
-            details.append("[WARNING] 建议添加面包屑导航")
+            details.append("[WARNING] Add breadcrumb navigation")
         
         # 检查分页
         pagination_patterns = ['pagination', 'pager', 'page-nav']
@@ -294,13 +294,13 @@ class TechnicalSEOChecker:
         
         if has_pagination:
             score += 20
-            details.append("[OK] 包含分页导航")
+            details.append("[OK] Pagination present")
         
         return {
             "score": max(0, score),
-            "status": "良好" if score >= 80 else "一般" if score >= 60 else "较差",
+            "status": "Good" if score >= 80 else "Fair" if score >= 60 else "Poor",
             "details": details,
-            "importance": "高"
+            "importance": "High"
         }
     
     def _check_structured_data(self, html_content: str) -> Dict[str, Any]:
@@ -313,23 +313,23 @@ class TechnicalSEOChecker:
         
         if json_ld_count > 0:
             score += 40
-            details.append(f"[OK] 包含JSON-LD结构化数据（{json_ld_count}个）")
+            details.append(f"[OK] JSON-LD structured data present ({json_ld_count})")
         else:
-            details.append("[WARNING] 建议添加JSON-LD结构化数据")
+            details.append("[WARNING] Add JSON-LD structured data")
         
         # 检查微数据
         microdata_count = len(re.findall(r'itemtype=["\']([^"\']*)["\']', html_content))
         
         if microdata_count > 0:
             score += 30
-            details.append(f"[OK] 包含微数据结构化数据（{microdata_count}个）")
+            details.append(f"[OK] Microdata present ({microdata_count})")
         
         # 检查RDFa
         rdfa_count = len(re.findall(r'typeof=["\']([^"\']*)["\']', html_content))
         
         if rdfa_count > 0:
             score += 30
-            details.append(f"[OK] 包含RDFa结构化数据（{rdfa_count}个）")
+            details.append(f"[OK] RDFa present ({rdfa_count})")
         
         # 检查Open Graph
         og_tags = ['og:title', 'og:description', 'og:image', 'og:url']
@@ -337,12 +337,12 @@ class TechnicalSEOChecker:
         
         if og_count >= 3:
             score += 20
-            details.append(f"[OK] Open Graph标签完整（{og_count}/4）")
+            details.append(f"[OK] Open Graph tags complete ({og_count}/4)")
         elif og_count > 0:
             score += 10
-            details.append(f"[OK] 部分Open Graph标签（{og_count}/4）")
+            details.append(f"[OK] Partial Open Graph tags ({og_count}/4)")
         else:
-            details.append("[WARNING] 建议添加Open Graph标签")
+            details.append("[WARNING] Add Open Graph tags")
         
         # 检查Twitter Cards
         twitter_tags = ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image']
@@ -350,42 +350,42 @@ class TechnicalSEOChecker:
         
         if twitter_count >= 3:
             score += 20
-            details.append(f"[OK] Twitter Cards标签完整（{twitter_count}/4）")
+            details.append(f"[OK] Twitter Cards complete ({twitter_count}/4)")
         elif twitter_count > 0:
             score += 10
-            details.append(f"[OK] 部分Twitter Cards标签（{twitter_count}/4）")
+            details.append(f"[OK] Partial Twitter Cards ({twitter_count}/4)")
         
         return {
             "score": min(100, score),
-            "status": "良好" if score >= 80 else "一般" if score >= 60 else "较差",
+            "status": "Good" if score >= 80 else "Fair" if score >= 60 else "Poor",
             "details": details,
-            "importance": "中"
+            "importance": "Medium"
         }
     
     def _generate_recommendations(self, *checks) -> List[str]:
-        """生成优化建议"""
+        """Generate recommendations"""
         recommendations = []
         
         for check in checks:
             if check['score'] < 60:
                 if 'security' in str(check):
-                    recommendations.append("加强安全配置，使用HTTPS协议，配置安全头")
+                    recommendations.append("Strengthen security: use HTTPS and configure security headers")
                 elif 'performance' in str(check):
-                    recommendations.append("优化页面性能，减少资源数量，使用懒加载等技术")
+                    recommendations.append("Improve performance: fewer resources, lazy loading")
                 elif 'accessibility' in str(check):
-                    recommendations.append("提高可访问性，使用语义化标签，完善图片ALT属性")
+                    recommendations.append("Improve accessibility: semantic elements and complete ALT text")
                 elif 'crawlability' in str(check):
-                    recommendations.append("改善可爬取性，添加面包屑导航，优化内部链接")
+                    recommendations.append("Improve crawlability: breadcrumbs and better internal links")
                 elif 'structured_data' in str(check):
-                    recommendations.append("添加结构化数据，使用JSON-LD、Open Graph等标签")
+                    recommendations.append("Add structured data: JSON-LD, Open Graph")
         
         if not recommendations:
-            recommendations.append("技术SEO配置良好，继续保持当前水平")
+            recommendations.append("Technical SEO is in good shape — keep it up")
         
         return recommendations
     
     def _get_grade(self, score: float) -> str:
-        """根据评分获取等级"""
+        """Map score to grade"""
         if score >= 90: return "A+"
         elif score >= 80: return "A"
         elif score >= 70: return "B+"
@@ -395,17 +395,17 @@ class TechnicalSEOChecker:
         else: return "F"
     
     def _generate_summary(self, score: float, recommendations: List[str]) -> str:
-        """生成总结"""
+        """Generate summary"""
         if score >= 80:
-            return f"技术SEO优秀（{score}分），配置完善，性能良好"
+            return f"Excellent technical SEO ({score}/100), well configured and performant"
         elif score >= 60:
-            return f"技术SEO一般（{score}分），建议进行优化"
+            return f"Average technical SEO ({score}/100) — optimization recommended"
         else:
-            return f"技术SEO较差（{score}分），需要重点改进"
+            return f"Poor technical SEO ({score}/100), needs major improvement"
 
 
 def create_plugin():
-    """创建插件实例"""
+    """Create plugin instance"""
     return TechnicalSEOChecker()
 
 
@@ -469,32 +469,32 @@ if __name__ == "__main__":
     """
     
     # 执行技术SEO检查
-    print(f"开始执行技术SEO检查...")
-    print(f"分析URL: {test_url}")
+    print(f"Running technical SEO check...")
+    print(f"Analyzing URL: {test_url}")
     _host_html = sys.argv[2] if len(sys.argv) > 2 else ""
     if _host_html:
         test_html = _host_html
     result = plugin.check_technical_seo(test_html, test_url, check_images, check_forms)
     
     # 输出结果
-    print("\n=== 技术SEO检查结果 ===")
-    print(f"总体评分: {result['overall_score']:.1f}/100")
-    print(f"等级: {result['grade']}")
-    print(f"概述: {result['summary']}")
+    print("\n=== Technical SEO Check Results ===")
+    print(f"Overall score: {result['overall_score']:.1f}/100")
+    print(f"Grade: {result['grade']}")
+    print(f"Summary: {result['summary']}")
     
-    print("\n=== 详细检查 ===")
+    print("\n=== Detailed Checks ===")
     check_types = ['security', 'performance', 'accessibility', 'crawlability', 'structured_data']
     for check_type in check_types:
         if check_type in result:
             check_result = result[check_type]
             print(f"\n{check_type}:")
-            print(f"  评分: {check_result.get('score', 0):.1f}/100")
-            print(f"  状态: {check_result.get('status', 'N/A')}")
+            print(f"  Score: {check_result.get('score', 0):.1f}/100")
+            print(f"  Status: {check_result.get('status', 'N/A')}")
             if check_result.get('details'):
-                print(f"  详情: {', '.join(check_result['details'])}")
+                print(f"  Details: {', '.join(check_result['details'])}")
     
-    print("\n=== 优化建议 ===")
+    print("\n=== Recommendations ===")
     for i, recommendation in enumerate(result['recommendations'], 1):
         print(f"{i}. {recommendation}")
     
-    print("\n技术SEO检查完成！")
+    print("\nTechnical SEO check complete.")

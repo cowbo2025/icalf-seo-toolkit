@@ -9,7 +9,7 @@
 # ============================================================================= 
 
 """
-图片优化分析器插件
+Image Optimization Analyzer插件
 分析网页图片的优化情况，包括ALT属性、尺寸、格式等
 """
 
@@ -20,17 +20,17 @@ from urllib.parse import urljoin, urlparse
 import math
 
 class ImageOptimizationAnalyzer:
-    """图片优化分析器主类"""
+    """Image Optimization Analyzer main class"""
     
     def __init__(self):
-        self.name = "图片优化分析器"
+        self.name = "Image Optimization Analyzer"
         self.version = "1.0.0"
-        self.description = "分析网页图片的优化情况，提供图片SEO优化建议"
+        self.description = "Analyze image optimization status with image SEO recommendations"
         self.author = "SeoTools Team"
         
     def analyze_image_optimization(self, html_content: str, url: str = "") -> Dict[str, Any]:
         """
-        分析图片优化情况
+        Analyze image optimization
         
         Args:
             html_content: HTML内容
@@ -70,12 +70,12 @@ class ImageOptimizationAnalyzer:
             
         except Exception as e:
             return {
-                "error": f"图片优化分析失败: {str(e)}",
+                "error": f"Image optimization analysis failed: {str(e)}",
                 "url": url
             }
     
     def _extract_all_images(self, html: str) -> List[Dict[str, Any]]:
-        """提取所有图片"""
+        """Extract all images"""
         images = []
         
         # 提取img标签
@@ -90,7 +90,7 @@ class ImageOptimizationAnalyzer:
         return images
     
     def _parse_image_tag(self, img_tag: str) -> Dict[str, Any]:
-        """解析图片标签"""
+        """Parse image tags"""
         # 提取src属性
         src_match = re.search(r'src=["\']([^"\']*)["\']', img_tag, re.IGNORECASE)
         src = src_match.group(1) if src_match else ""
@@ -139,7 +139,7 @@ class ImageOptimizationAnalyzer:
         }
     
     def _is_decorative_image(self, alt: str, src: str) -> bool:
-        """判断是否为装饰性图片"""
+        """Check whether an image is decorative"""
         # 检查alt属性
         if alt.lower() in ["", "decorative", "decoration", "spacer", "blank"]:
             return True
@@ -154,7 +154,7 @@ class ImageOptimizationAnalyzer:
         return False
     
     def _get_file_extension(self, src: str) -> str:
-        """获取文件扩展名"""
+        """Get file extension"""
         if "." in src:
             return src.split(".")[-1].lower()
         return ""
@@ -181,7 +181,7 @@ class ImageOptimizationAnalyzer:
         dimension_issues = []
         for image in images:
             if not image["has_dimensions"]:
-                dimension_issues.append(f"图片 {image['src']} 缺少宽度和高度属性")
+                dimension_issues.append(f"Image {image['src']} is missing width and height attributes")
         
         # 检查现代格式使用
         modern_format_count = sum(1 for img in images if img["is_webp"] or img["is_svg"])
@@ -272,17 +272,17 @@ class ImageOptimizationAnalyzer:
         # 检查缺少ALT属性的图片
         missing_alt_images = [img for img in images if not img["is_decorative"] and not img["has_alt"]]
         if missing_alt_images:
-            seo_issues.append(f"发现{len(missing_alt_images)}个非装饰性图片缺少ALT属性")
+            seo_issues.append(f"Found {len(missing_alt_images)} non-decorative images missing ALT attributes")
         
         # 检查装饰性图片的ALT属性
         decorative_with_alt = [img for img in images if img["is_decorative"] and img["has_alt"]]
         if decorative_with_alt:
-            seo_issues.append(f"发现{len(decorative_with_alt)}个装饰性图片包含ALT属性")
+            seo_issues.append(f"Found {len(decorative_with_alt)} decorative images with unnecessary ALT text")
         
         # 检查最佳实践
         descriptive_alt_count = sum(1 for img in images if img["has_alt"] and len(img["alt"]) >= 5)
         if descriptive_alt_count > 0:
-            seo_best_practices.append(f"有{descriptive_alt_count}个图片使用了描述性ALT文本")
+            seo_best_practices.append(f"{descriptive_alt_count} images use descriptive ALT text")
         
         # 计算SEO评分
         seo_score = (alt_quality_score * 0.6 + title_quality_score * 0.4)
@@ -383,36 +383,36 @@ class ImageOptimizationAnalyzer:
             return "#F44336"  # 红色
     
     def _generate_recommendations(self, optimization_metrics: Dict[str, Any], seo_metrics: Dict[str, Any], overall_score: Dict[str, Any]) -> List[str]:
-        """生成优化建议"""
+        """Generate recommendations"""
         recommendations = []
         
         # 基于优化指标的建议
         if optimization_metrics["modern_format_ratio"] < 0.5:
-            recommendations.append("现代图片格式使用率较低，建议使用WebP、AVIF等现代格式")
+            recommendations.append("Low adoption of modern image formats — consider WebP or AVIF")
         
         if optimization_metrics["responsive_ratio"] < 0.3:
-            recommendations.append("响应式图片使用率较低，建议添加srcset和sizes属性")
+            recommendations.append("Low adoption of responsive images — add srcset and sizes")
         
         if optimization_metrics["dimension_issues"]:
             recommendations.extend(optimization_metrics["dimension_issues"][:3])
         
         # 基于SEO指标的建议
         if seo_metrics["missing_alt_count"] > 0:
-            recommendations.append(f"为{seo_metrics['missing_alt_count']}个非装饰性图片添加描述性ALT属性")
+            recommendations.append(f"Add descriptive ALT text to {seo_metrics['missing_alt_count']} non-decorative images")
         
         if seo_metrics["descriptive_alt_count"] < optimization_metrics["total_images"] * 0.7:
-            recommendations.append("建议为更多图片添加描述性ALT文本，长度至少5个字符")
+            recommendations.append("Add descriptive ALT text (at least 5 characters) to more images")
         
         # 通用建议
-        recommendations.append("为所有图片添加width和height属性以避免布局偏移")
-        recommendations.append("使用loading='lazy'属性实现图片懒加载")
-        recommendations.append("考虑使用picture元素提供多种格式的图片")
+        recommendations.append("Add width and height to all images to prevent layout shift")
+        recommendations.append("Use loading='lazy' for image lazy loading")
+        recommendations.append("Consider the picture element to serve multiple formats")
         
         # 基于评分的建议
         if overall_score["score"] < 60:
-            recommendations.append("图片优化情况较差，需要全面改进图片质量和SEO设置")
+            recommendations.append("Image optimization is poor — needs a full overhaul")
         elif overall_score["score"] < 80:
-            recommendations.append("图片优化有待改善，建议按照上述建议进行调整")
+            recommendations.append("Image optimization needs improvement — apply the suggestions above")
         
         return recommendations[:15]  # 限制建议数量
     
@@ -422,22 +422,22 @@ class ImageOptimizationAnalyzer:
         content_images = sum(1 for img in images if not img["is_decorative"])
         decorative_images = sum(1 for img in images if img["is_decorative"])
         
-        summary = f"页面包含{total_images}个图片，"
-        summary += f"其中{content_images}个内容图片，{decorative_images}个装饰性图片。"
-        summary += f"图片优化综合评分为{overall_score['score']}分，等级为{overall_score['grade']}。"
+        summary = f"Page contains {total_images} images, "
+        summary += f"Includes {content_images} content images and {decorative_images} decorative images."
+        summary += f"Overall image optimization score: {overall_score['score']}/100, grade {overall_score['grade']}."
         
         if overall_score["score"] >= 80:
-            summary += "图片优化情况良好，有助于提升页面性能和用户体验。"
+            summary += "Image optimization is good, helping page performance and user experience."
         elif overall_score["score"] >= 60:
-            summary += "图片优化有待改善，建议按照优化建议进行调整。"
+            summary += "Image optimization needs improvement — apply the suggestions above."
         else:
-            summary += "图片优化情况较差，需要重点优化以提升页面质量。"
+            summary += "Image optimization is poor — prioritize fixes to improve page quality."
         
         return summary
 
 # 插件入口点
 def create_plugin():
-    """创建插件实例"""
+    """Create plugin instance"""
     return ImageOptimizationAnalyzer()
 
 
@@ -474,37 +474,37 @@ if __name__ == "__main__":
         test_url = "https://www.w3schools.com"
     
     # 执行图片优化分析
-    print(f"开始执行图片优化分析...")
-    print(f"分析URL: {test_url}")
+    print(f"Running image optimization analysis...")
+    print(f"Analyzing URL: {test_url}")
     _host_html = sys.argv[2] if len(sys.argv) > 2 else ""
     if _host_html:
         test_html = _host_html
     result = plugin.analyze_image_optimization(test_html, test_url)
     
     # 输出结果
-    print("\n=== 图片优化分析结果 ===")
+    print("\n=== Image Optimization Analysis Results ===")
     _overall = result.get('overall_score', {})
     _score = _overall.get('score', 0) if isinstance(_overall, dict) else _overall
-    print(f"总体评分: {_score:.1f}/100")
-    print(f"概述: {result.get('analysis_summary', '')}")
+    print(f"Overall score: {_score:.1f}/100")
+    print(f"Summary: {result.get('analysis_summary', '')}")
     
-    print("\n=== 图片统计 ===")
-    print(f"图片总数: {result.get('total_images', 0)}")
+    print("\n=== Image Statistics ===")
+    print(f"Total images: {result.get('total_images', 0)}")
     for stat_name, stat_value in (result.get('optimization_metrics', {}) or {}).items():
         print(f"{stat_name}: {stat_value}")
     
-    print("\n=== 详细分析 ===")
+    print("\n=== Detailed Analysis ===")
     for stat_name, stat_value in (result.get('seo_metrics', {}) or {}).items():
         print(f"{stat_name}: {stat_value}")
     
-    print("\n=== 优化建议 ===")
+    print("\n=== Recommendations ===")
     for i, recommendation in enumerate(result['recommendations'], 1):
         print(f"{i}. {recommendation}")
     
-    print("\n图片优化分析完成！")
-    print(f"版本: {plugin.version}")
-    print(f"描述: {plugin.description}")
-    print(f"作者: {plugin.author}")
+    print("\nImage optimization analysis complete.")
+    print(f"Version: {plugin.version}")
+    print(f"Description: {plugin.description}")
+    print(f"Author: {plugin.author}")
     
     # 测试分析功能
     test_html = """
@@ -512,7 +512,7 @@ if __name__ == "__main__":
     <head><title>测试页面</title></head>
     <body>
         <h1>测试页面</h1>
-        <p>这是一个用于测试图片优化分析器的页面。</p>
+        <p>这是一个用于测试Image Optimization Analyzer的页面。</p>
         
         <img src="/images/hero.jpg" alt="主要产品展示图" title="产品展示" width="800" height="600" loading="lazy" />
         <img src="/images/icon.png" alt="" width="32" height="32" />
@@ -531,5 +531,5 @@ if __name__ == "__main__":
     test_url = "https://www.w3schools.com"
     
     result = plugin.analyze_image_optimization(test_html, test_url)
-    print("\n测试结果:")
+    print("\nTest results:")
     print(json.dumps(result, ensure_ascii=False, indent=2))
